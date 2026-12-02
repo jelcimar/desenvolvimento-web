@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="verde">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Professor Jelcimar Souza e Leidiane Santos">
+  <title>Turma G1 | Desenvolvimento Web I | IFES Cachoeiro</title>
+  <style>
+    /* ===== 5 TEMAS: cada um só troca as variáveis ===== */
+    :root, [data-tema="verde"] {
+      --escuro:#14502a; --cor:#2f9e41; --claro:#e4f3e7; --destaque:#cd191e;
+      --titulo:#14502a; --texto:#18241c; --suave:#51635a;
+      --fundo:#f3f8f4; --superficie:#ffffff; --borda:#d3e2d7;
+    }
+    [data-tema="turquesa"] {
+      --escuro:#0b5149; --cor:#14a89a; --claro:#dff5f2; --destaque:#f97316;
+      --titulo:#0b5149; --texto:#12221f; --suave:#4a645f;
+      --fundo:#f1faf8; --superficie:#ffffff; --borda:#c8e4e0;
+    }
+    [data-tema="cereja"] {
+      --escuro:#7f1237; --cor:#d6336c; --claro:#fce4ec; --destaque:#0e7490;
+      --titulo:#7f1237; --texto:#2a1219; --suave:#6e4a55;
+      --fundo:#fff6f8; --superficie:#ffffff; --borda:#f0cdd8;
+    }
+    [data-tema="indigo"] {
+      --escuro:#1e2a78; --cor:#4263eb; --claro:#e3e9fd; --destaque:#f59f00;
+      --titulo:#1e2a78; --texto:#141a33; --suave:#4c5580;
+      --fundo:#f5f7ff; --superficie:#ffffff; --borda:#ccd5f5;
+    }
+    [data-tema="grafite"] {
+      --escuro:#17191c; --cor:#f2b705; --claro:#25282d; --destaque:#ff6b6b;
+      --titulo:#f2c94c; --texto:#eceff1; --suave:#aab1b8;
+      --fundo:#101214; --superficie:#1a1d21; --borda:#2f343a;
+    }
+
+    /* ===== BASE ===== */
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:var(--texto); background:var(--fundo);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height:1.65;
+    }
+    [hidden] { display:none !important; }
+    a { color:var(--titulo); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline:3px solid var(--cor); outline-offset:3px;
+    }
+    .caixa { width:92%; max-width:1080px; margin:0 auto; }
+
+    /* ===== CABEÇALHO ===== */
+    header { position:sticky; top:0; z-index:5; background:var(--escuro); color:#fff; border-bottom:4px solid var(--cor); }
+    .barra { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 16px; padding:10px 0; }
+    .marca { display:flex; align-items:center; gap:10px; font-weight:700; color:#fff; text-decoration:none; }
+    .selo { background:var(--cor); color:#fff; border-radius:8px; padding:2px 10px; }
+    nav ul { display:flex; gap:4px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+    nav a { display:block; color:#fff; text-decoration:none; padding:6px 12px; border-radius:999px; }
+    nav a:hover { background:rgba(255,255,255,.18); }
+    header a:focus-visible, header button:focus-visible { outline-color:#fff; }
+
+    .temas { display:flex; align-items:center; gap:8px; font-size:.9rem; }
+    .temas button { width:28px; height:28px; padding:0; border-radius:50%; border:3px solid transparent; cursor:pointer; }
+    .temas button[aria-pressed="true"] { border-color:#fff; }
+    [data-escolher="verde"]    { background:linear-gradient(135deg,#14502a 50%,#2f9e41 50%); }
+    [data-escolher="turquesa"] { background:linear-gradient(135deg,#0b5149 50%,#14a89a 50%); }
+    [data-escolher="cereja"]   { background:linear-gradient(135deg,#7f1237 50%,#d6336c 50%); }
+    [data-escolher="indigo"]   { background:linear-gradient(135deg,#1e2a78 50%,#4263eb 50%); }
+    [data-escolher="grafite"]  { background:linear-gradient(135deg,#17191c 50%,#f2b705 50%); }
+
+    /* ===== HERO ===== */
+    .hero { background:var(--escuro); background-image:linear-gradient(135deg,var(--escuro) 45%,var(--cor)); color:#fff; padding:64px 0 72px; }
+    .hero small { display:inline-block; background:rgba(255,255,255,.18); padding:3px 14px; border-radius:999px; margin-bottom:14px; }
+    .hero h1 { margin:0 0 14px; font-size:clamp(2.2rem,6vw,4rem); line-height:1.05; letter-spacing:-.02em; }
+    .hero p { margin:0 0 26px; font-size:1.15rem; max-width:56ch; }
+    .botao { display:inline-block; font:inherit; cursor:pointer; background:#fff; color:#18241c; font-weight:700; text-decoration:none; border:0; padding:12px 24px; border-radius:999px; border-bottom:4px solid var(--destaque); }
+    .botao:hover { background:var(--claro); }
+    .hero a:focus-visible { outline-color:#fff; }
+
+    /* ===== SEÇÕES ===== */
+    section { margin:56px 0; scroll-margin-top:84px; }
+    h2 { color:var(--titulo); font-size:1.7rem; margin:0 0 8px; letter-spacing:-.01em; }
+    .sub { margin:0 0 24px; color:var(--suave); }
+    .cartao { background:var(--superficie); border:1px solid var(--borda); border-radius:20px; padding:24px; }
+
+    /* ===== SORTEIO ===== */
+    .sorteio { display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
+    .sorteio > div { flex:1 1 300px; }
+    .resultado { min-height:120px; background:var(--claro); border-radius:16px; padding:18px; border-left:8px solid var(--cor); }
+    .resultado h3 { margin:0 0 4px; color:var(--titulo); }
+    .resultado p { margin:0; color:var(--suave); }
+    .btn-cor { font:inherit; cursor:pointer; background:var(--escuro); color:#fff; border:2px solid var(--cor); font-weight:700; padding:12px 22px; border-radius:999px; }
+    .btn-cor:hover { background:var(--cor); }
+
+    /* ===== QUADRO DA TURMA ===== */
+    .campos { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; }
+    .campos label { flex:1 1 220px; font-weight:700; color:var(--titulo); }
+    .campos input, .campos select {
+      display:block; width:100%; margin-top:4px; padding:10px 12px; font:inherit;
+      background:var(--superficie); color:var(--texto); border:2px solid var(--borda); border-radius:10px;
+    }
+    .campos input:focus, .campos select:focus { border-color:var(--cor); }
+    .resumo { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 12px; }
+    .resumo span { background:var(--claro); color:var(--titulo); font-size:.9rem; padding:3px 12px; border-radius:999px; }
+    .quadro { display:flex; flex-wrap:wrap; gap:12px; list-style:none; margin:0; padding:0; }
+    .quadro li { flex:1 1 240px; display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--superficie); border:1px solid var(--borda); border-top:5px solid var(--cor); border-radius:14px; padding:12px 14px; }
+    .quadro strong { display:block; color:var(--titulo); }
+    .quadro small { color:var(--suave); }
+    .quadro button { font:inherit; cursor:pointer; background:none; color:var(--destaque); border:2px solid var(--borda); border-radius:999px; padding:2px 10px; }
+    .vazio { color:var(--suave); }
+    .nota { font-size:.9rem; color:var(--suave); margin:12px 0 0; }
+
+    /* ===== CHECKLIST DE ENTREGA ===== */
+    .progresso { height:10px; background:var(--claro); border-radius:999px; overflow:hidden; margin:0 0 6px; }
+    .progresso div { height:100%; width:0; background:var(--cor); transition:width .3s; }
+    .status { margin:0 0 14px; font-size:.9rem; color:var(--suave); }
+    .lista { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
+    .lista li { flex:1 1 300px; }
+    .lista label { display:flex; gap:12px; align-items:flex-start; cursor:pointer; padding:10px 12px; border:1px solid var(--borda); border-radius:12px; background:var(--superficie); }
+    .lista input { width:20px; height:20px; margin-top:3px; accent-color:var(--cor); flex:none; }
+    .lista input:checked + span { text-decoration:line-through; color:var(--suave); }
+
+    /* ===== AUTORES E RODAPÉ ===== */
+    .autores { display:flex; flex-wrap:wrap; gap:16px; }
+    .autor { flex:1 1 280px; display:flex; align-items:center; gap:16px; background:var(--claro); border-radius:16px; padding:16px; }
+    .iniciais { flex:none; width:54px; height:54px; border-radius:50%; background:var(--escuro); color:#fff; border:2px solid var(--cor); font-weight:700; display:flex; align-items:center; justify-content:center; }
+    .autor h3 { margin:0; color:var(--titulo); font-size:1.05rem; }
+    .autor p { margin:0; color:var(--suave); font-size:.92rem; }
+    footer { background:var(--escuro); color:#fff; border-top:4px solid var(--cor); padding:26px 0; text-align:center; }
+    footer p { margin:4px 0; }
+
+    @media (max-width:600px) {
+      header { position:static; }
+      .barra { flex-direction:column; align-items:flex-start; }
+      .hero { padding:40px 0 48px; }
+      .cartao { padding:16px; }
+      section { margin:40px 0; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .progresso div { transition:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="caixa barra">
+      <a class="marca" href="#topo"><span class="selo">G1</span> Desenvolvimento Web I</a>
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="#sorteio">Sorteio</a></li>
+          <li><a href="#quadro">Quadro da turma</a></li>
+          <li><a href="#entrega">Entrega</a></li>
+          <li><a href="#autores">Autores</a></li>
+        </ul>
+      </nav>
+      <div class="temas" role="group" aria-label="Escolher tema de cores">
+        <span>Tema:</span>
+        <button type="button" data-escolher="verde"    aria-label="Tema IF Verde" title="IF Verde"></button>
+        <button type="button" data-escolher="turquesa" aria-label="Tema Turquesa" title="Turquesa"></button>
+        <button type="button" data-escolher="cereja"   aria-label="Tema Cereja" title="Cereja"></button>
+        <button type="button" data-escolher="indigo"   aria-label="Tema Índigo" title="Índigo"></button>
+        <button type="button" data-escolher="grafite"  aria-label="Tema Grafite (escuro)" title="Grafite"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero" id="topo">
+    <div class="caixa">
+      <small>IFES Cachoeiro de Itapemirim</small>
+      <h1>Turma G1</h1>
+      <p>Painel da turma para o projeto de HTML e CSS: sorteie um projeto, registre o seu no quadro e acompanhe a lista de entrega.</p>
+      <a class="botao" href="#sorteio">Sortear meu projeto</a>
+    </div>
+  </div>
+
+  <main class="caixa">
+
+    <section id="sorteio">
+      <h2>Sorteie seu projeto</h2>
+      <p class="sub">Sem ideia do que fazer? Deixe o sorteio escolher por você. Pode sortear de novo quantas vezes quiser.</p>
+      <div class="cartao sorteio">
+        <div><button type="button" class="btn-cor" id="btn-sortear">Sortear projeto</button></div>
+        <div class="resultado" id="resultado" aria-live="polite">
+          <h3>Clique em "Sortear projeto"</h3>
+          <p>O resultado aparece aqui.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quadro">
+      <h2>Quadro da turma</h2>
+      <p class="sub">Cada aluno ou dupla registra o nome e o projeto escolhido.</p>
+      <div class="cartao">
+        <form id="form-quadro" class="campos">
+          <label>Nome do aluno ou da dupla
+            <input type="text" id="nome" required maxlength="40" autocomplete="off">
+          </label>
+          <label>Projeto
+            <select id="projeto"></select>
+          </label>
+          <button type="submit" class="btn-cor">Registrar</button>
+        </form>
+        <div class="resumo" id="resumo" aria-live="polite"></div>
+        <ul class="quadro" id="quadro-lista"></ul>
+        <p class="vazio" id="vazio">Nenhum registro ainda. Seja o primeiro!</p>
+        <p class="nota">Os registros ficam salvos apenas neste navegador. Para o professor reunir os da turma toda, cada aluno deve avisar o projeto escolhido.</p>
+      </div>
+    </section>
+
+    <section id="entrega">
+      <h2>Lista de entrega</h2>
+      <p class="sub">Marque cada item antes de entregar a pasta do projeto.</p>
+      <div class="cartao">
+        <div class="progresso"><div id="barra"></div></div>
+        <p class="status" id="status"></p>
+        <ul class="lista" id="lista-entrega"></ul>
+      </div>
+    </section>
+
+    <section id="autores">
+      <h2>Autores</h2>
+      <p class="sub">Material produzido para o Curso Técnico em Informática Integrado ao Ensino Médio.</p>
+      <div class="autores">
+        <div class="autor">
+          <div class="iniciais" aria-hidden="true">JS</div>
+          <div><h3>Professor Jelcimar Souza</h3><p>Desenvolvimento Web I, IFES Cachoeiro de Itapemirim</p></div>
+        </div>
+        <div class="autor">
+          <div class="iniciais" aria-hidden="true">LS</div>
+          <div><h3>Leidiane Santos</h3><p>Desenvolvimento Web I, IFES Cachoeiro de Itapemirim</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Turma G1</strong>, Desenvolvimento Web I</p>
+    <p>Autores: Professor Jelcimar Souza e Leidiane Santos</p>
+    <p>IFES Cachoeiro de Itapemirim</p>
+  </footer>
+
+  <script>
+    /* ===== DADOS ===== */
+    const projetos = [
+      { nome: 'Cardápio da cantina', texto: 'Cartões de pratos, tabela de preços e formulário de pedido.' },
+      { nome: 'Convite digital', texto: 'Convite de evento com foco em cores, fontes e centralização.' },
+      { nome: 'Jornal da escola', texto: 'Notícias em destaque com main e aside lado a lado.' },
+      { nome: 'Campanha de conscientização', texto: 'Página de impacto com mensagem forte e três ações práticas.' },
+      { nome: 'Clone o layout', texto: 'Reproduza em HTML e CSS um layout entregue em imagem.' }
+    ];
+
+    const itensEntrega = [
+      'A pasta do projeto tem index.html, css/ e img/.',
+      'O CSS está em arquivo externo, ligado com link rel="stylesheet".',
+      'A meta tag viewport está no head.',
+      'Todas as imagens têm texto alternativo (alt).',
+      'O layout usa Flexbox em pelo menos dois lugares.',
+      'Existe pelo menos uma media query funcionando.',
+      'Testei em três larguras diferentes e anotei os ajustes.',
+      'Meu nome, turma G1 e a data estão no rodapé.'
+    ];
+
+    /* ===== 1. TEMAS (com memória da escolha) ===== */
+    const botoesTema = document.querySelectorAll('[data-escolher]');
+
+    function aplicarTema(nome) {
+      document.documentElement.setAttribute('data-tema', nome);
+      botoesTema.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.escolher === nome); });
+      try { localStorage.setItem('g1-tema', nome); } catch (e) {}
+    }
+    botoesTema.forEach(function (b) {
+      b.addEventListener('click', function () { aplicarTema(b.dataset.escolher); });
+    });
+    let temaSalvo = 'verde';
+    try { temaSalvo = localStorage.getItem('g1-tema') || 'verde'; } catch (e) {}
+    aplicarTema(temaSalvo);
+
+    /* ===== 2. SORTEIO ===== */
+    const resultado = document.getElementById('resultado');
+    let ultimo = -1;
+
+    document.getElementById('btn-sortear').addEventListener('click', function () {
+      let i;
+      do { i = Math.floor(Math.random() * projetos.length); } while (i === ultimo);
+      ultimo = i;
+      resultado.innerHTML = '';
+      const h = document.createElement('h3');
+      h.textContent = projetos[i].nome;
+      const p = document.createElement('p');
+      p.textContent = projetos[i].texto;
+      resultado.append(h, p);
+      document.getElementById('projeto').value = String(i);
+    });
+
+    /* ===== 3. QUADRO DA TURMA ===== */
+    const selectProjeto = document.getElementById('projeto');
+    projetos.forEach(function (p, i) {
+      const op = document.createElement('option');
+      op.value = i;
+      op.textContent = p.nome;
+      selectProjeto.appendChild(op);
+    });
+
+    let registros = [];
+    try { registros = JSON.parse(localStorage.getItem('g1-quadro') || '[]'); } catch (e) {}
+
+    function desenharQuadro() {
+      const ul = document.getElementById('quadro-lista');
+      const resumo = document.getElementById('resumo');
+      ul.innerHTML = '';
+      resumo.innerHTML = '';
+
+      registros.forEach(function (r, pos) {
+        const li = document.createElement('li');
+        const div = document.createElement('div');
+        const nome = document.createElement('strong');
+        nome.textContent = r.nome;
+        const proj = document.createElement('small');
+        proj.textContent = projetos[r.projeto].nome;
+        div.append(nome, proj);
+
+        const x = document.createElement('button');
+        x.type = 'button';
+        x.textContent = 'Remover';
+        x.setAttribute('aria-label', 'Remover registro de ' + r.nome);
+        x.addEventListener('click', function () {
+          registros.splice(pos, 1);
+          salvarQuadro();
+          desenharQuadro();
+        });
+        li.append(div, x);
+        ul.appendChild(li);
+      });
+
+      projetos.forEach(function (p, i) {
+        const qtd = registros.filter(function (r) { return r.projeto === i; }).length;
+        if (qtd > 0) {
+          const s = document.createElement('span');
+          s.textContent = p.nome + ': ' + qtd;
+          resumo.appendChild(s);
+        }
+      });
+      document.getElementById('vazio').hidden = registros.length > 0;
+    }
+
+    function salvarQuadro() {
+      try { localStorage.setItem('g1-quadro', JSON.stringify(registros)); } catch (e) {}
+    }
+
+    document.getElementById('form-quadro').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      const campo = document.getElementById('nome');
+      const nome = campo.value.trim();
+      if (!nome) return;
+      registros.push({ nome: nome, projeto: Number(selectProjeto.value) });
+      salvarQuadro();
+      desenharQuadro();
+      campo.value = '';
+      campo.focus();
+    });
+
+    desenharQuadro();
+
+    /* ===== 4. LISTA DE ENTREGA ===== */
+    const listaEntrega = document.getElementById('lista-entrega');
+    let marcados = [];
+    try { marcados = JSON.parse(localStorage.getItem('g1-entrega') || '[]'); } catch (e) {}
+
+    function atualizarEntrega() {
+      const ok = listaEntrega.querySelectorAll('input:checked').length;
+      document.getElementById('barra').style.width = (ok / itensEntrega.length * 100) + '%';
+      document.getElementById('status').textContent = ok === itensEntrega.length
+        ? 'Tudo pronto! Pode entregar.'
+        : ok + ' de ' + itensEntrega.length + ' itens conferidos';
+    }
+
+    itensEntrega.forEach(function (texto, i) {
+      const li = document.createElement('li');
+      const label = document.createElement('label');
+      const cx = document.createElement('input');
+      cx.type = 'checkbox';
+      cx.checked = marcados.includes(i);
+      const span = document.createElement('span');
+      span.textContent = texto;
+      cx.addEventListener('change', function () {
+        marcados = [];
+        listaEntrega.querySelectorAll('input').forEach(function (c, k) { if (c.checked) marcados.push(k); });
+        try { localStorage.setItem('g1-entrega', JSON.stringify(marcados)); } catch (e) {}
+        atualizarEntrega();
+      });
+      label.append(cx, span);
+      li.appendChild(label);
+      listaEntrega.appendChild(li);
+    });
+    atualizarEntrega();
+  </script>
+
+</body>
+</html>
